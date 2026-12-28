@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id),form=document.querySelector('form'),go=$
 $('reveal').onclick=()=>{const k=$('key');k.type=k.type==='password'?'text':'password';$('reveal').textContent=k.type==='password'?'Hiện':'Ẩn'}
 let saved
 async function fetchBytes48(name,notify){
- const response=await fetch('./'+name+'?v=yagi49',{cache:'no-cache'})
+ const response=await fetch('./'+name+'?v=251ec34fa18442',{cache:'force-cache',signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(75000):undefined})
  if(!response.ok)throw Error('load')
  const total=Number(response.headers.get('content-length')),reader=response.body.getReader(),chunks=[]
  let len=0
@@ -12,7 +12,7 @@ async function fetchBytes48(name,notify){
   if(done)break
   chunks.push(value);len+=value.length;if(notify&&total)msg.textContent='Đang tải báo cáo · '+Math.round(100*len/total)+'%'
  }
- return new Uint8Array(await new Blob(chunks).arrayBuffer())
+ const arr=new Uint8Array(len);let at=0;for(const part of chunks){arr.set(part,at);at+=part.length}return arr
 }
 async function unpack48(key,arr){
  const bytes=await crypto.subtle.decrypt({name:'AES-GCM',iv:arr.slice(16,28)},key,arr.subarray(28))
@@ -30,7 +30,16 @@ form.onsubmit=async e=>{
   const secret=await crypto.subtle.importKey('raw',raw,'PBKDF2',false,['deriveKey']);raw.fill(0)
   const key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:saved.slice(0,16),iterations:650000},secret,{name:'AES-GCM',length:256},false,['decrypt'])
   const content=await unpack48(key,saved);stage=2;form.reset();saved=null
-  window.chunk48=async()=>{const payload=await fetchBytes48('twin.bin',false);return (await unpack48(key,payload)).arrayBuffer()}
+  const requests=new Map(),names=new Set(["arrive","base","csv0","csv1","data","event","f0","f102","f108","f114","f12","f120","f126","f132","f138","f18","f24","f30","f36","f42","f48","f54","f6","f60","f66","f72","f78","f84","f90","f96","fleet","grid","isle","mask","materials","people","track","viewer","yagi"])
+  function load(name){
+   if(!requests.has(name)){
+    const task=async()=>{const bytes=await fetchBytes48(name,false);return (await unpack48(key,bytes)).arrayBuffer()}
+    requests.set(name,task().catch(()=>task()).finally(()=>requests.delete(name)))
+   }
+   return requests.get(name)
+  }
+  window.chunk48=()=>load('twin.bin')
+  window.part50=k=>names.has(k)?load('assets50/'+k+'.bin'):Promise.reject(Error('asset'))
   const frame=document.createElement('iframe');frame.title='Bản sao số Vân Đồn';frame.allow='fullscreen'
   const page=URL.createObjectURL(new Blob([await content.blob(),'<script>'+simple49.toString()+';simple49()</script>'],{type:'text/html;charset=UTF-8'}));frame.src=page+(['#yagi','#5'].includes(location.hash.toLowerCase())?'#5':'');frame.addEventListener('load',()=>URL.revokeObjectURL(page),{once:true});document.body.replaceChildren(frame);frame.focus()
  }catch(err){msg.textContent=stage===1?'Tài khoản hoặc mật khẩu chưa đúng.':err.message==='browser'?'Cần mở trang HTTPS trong trình duyệt mới.':'Chưa tải được dữ liệu. Kiểm tra mạng và tải lại trang.';go.disabled=false}
