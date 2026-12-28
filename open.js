@@ -32,26 +32,79 @@ form.onsubmit=async e=>{
   const content=await unpack48(key,saved);stage=2;form.reset();saved=null
   window.chunk48=async()=>{const payload=await fetchBytes48('twin.bin',false);return (await unpack48(key,payload)).arrayBuffer()}
   const frame=document.createElement('iframe');frame.title='Bản sao số Vân Đồn';frame.allow='fullscreen'
-  const page=URL.createObjectURL(new Blob([await content.blob()],{type:'text/html;charset=UTF-8'}));const wanted=location.hash.toLowerCase()
-  frame.src=page+(['#yagi','#5'].includes(wanted)?'#5':'')
-  frame.addEventListener('load',()=>installYagi(frame),{once:true});frame.addEventListener('load',()=>URL.revokeObjectURL(page),{once:true});document.body.replaceChildren(frame);frame.focus()
+  const page=URL.createObjectURL(new Blob([await content.blob(),'<script>'+simple49.toString()+';simple49()</script>'],{type:'text/html;charset=UTF-8'}));frame.src=page+(['#yagi','#5'].includes(location.hash.toLowerCase())?'#5':'');frame.addEventListener('load',()=>URL.revokeObjectURL(page),{once:true});document.body.replaceChildren(frame);frame.focus()
  }catch(err){msg.textContent=stage===1?'Tài khoản hoặc mật khẩu chưa đúng.':err.message==='browser'?'Cần mở trang HTTPS trong trình duyệt mới.':'Chưa tải được dữ liệu. Kiểm tra mạng và tải lại trang.';go.disabled=false}
 }
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
 
-function installYagi(frame) {
- const doc=frame.contentDocument
- if(!doc || !doc.querySelector('#workspace') || doc.querySelector('#hydro49')) return
- const style=doc.createElement('style')
- style.textContent='#deck nav #hydro49{color:#80ece4!important;border-color:#39889d!important} #stage .cue{flex-wrap:wrap} @media(max-width:789px) and (orientation:portrait){#deck nav #hydro49{order:-1} #stage .cue button{font-size:14px}}'
- doc.head.appendChild(style)
- const button=doc.createElement('button')
- button.textContent='Bão Yagi';button.id='hydro49';button.title='Mô phỏng thủy lực • Dòng chảy 3D và nước dâng ở hai cảng';button.dataset.go='5'
- doc.querySelector('#menu').after(button)
- const direct=button.cloneNode(true)
- direct.removeAttribute('id');direct.textContent='Thủy lực bão Yagi'
- doc.querySelector('.cover .cue button').after(direct)
- doc.querySelector('video[data-file="yagi"]').closest('section').querySelector('h2').textContent='Bão Yagi 2024 và thủy lực hai cửa cảng'
- const t=doc.querySelector('[data-twin="yagi"]')
- if(t)t.title='Mở dòng chảy tại Cái Rồng lúc 12 giờ ngày 07/09/2024'
+function simple49(){
+ if(document.getElementById('simple49'))return
+ const get=id=>document.getElementById(id),one=k=>document.querySelector(k),nav=one('#deck nav')
+ const css=document.createElement('style');css.id='simple49';css.textContent=`
+ #deck nav{display:grid;grid-template-columns:1fr 40px 76px 40px 1fr;gap:6px;align-items:center;padding:0 36px}
+ #deck nav>*{display:none!important}
+ #deck nav #menu,#deck nav #workspace,#deck nav #prev,#deck nav #page,#deck nav #next{display:inline-flex!important;align-items:center;justify-content:center}
+ #deck nav #page{width:auto;font-size:14px;color:#c8d7ec;font-variant-numeric:tabular-nums}
+ #deck nav #menu{grid-column:1;grid-row:1;justify-self:start}
+ #deck nav #workspace{grid-column:5;grid-row:1;justify-self:end}
+ #deck nav #prev{grid-column:2;grid-row:1}#deck nav #page{grid-column:3;grid-row:1}#deck nav #next{grid-column:4;grid-row:1}
+ #deck nav button:is(#menu,#prev,#next):not(#meter button){border-color:transparent;background:none;color:#eef4ff}
+ #deck nav button:is(#menu,#prev,#next):not(#meter button):hover{background:#203553}
+ #deck nav #menu:before{content:'☰';font-size:16px;padding-right:10px}
+ #deck nav #workspace{font-weight:500!important;background:none!important;color:#93dbd9!important;border:1px solid #365969!important}
+ #deck nav:before{content:'';position:absolute;top:-1px;left:0;height:2px;background:#efc868;width:var(--progress);transition:width .18s}
+ #deck button.more49{display:none!important}#stage .cue{display:flex;flex-wrap:wrap}
+ #sheet:has(#list49),#sheet:has(#list49) article{background:#0b1b30!important;color:#f8fbff}#sheet #list49 h3{color:#b1d4de} #sheet #list49{display:grid;grid-template-columns:1.7fr 1fr;gap:0 4%;align-items:start}
+ #list49 h3{margin:0 0 12px;font-size:22px}
+ #sheet #list49 button{background:none;color:#eff5ff;border:0;border-bottom:1px solid #ffffff19;display:flex;text-align:left;width:100%;padding:10px 8px;gap:14px;font-size:17px;line-height:1.3;align-items:baseline;border-radius:0}
+ #sheet #list49 button:hover,#sheet #list49 button[aria-current=true]{color:#ffdc82;background:#15304d}
+ #list49 .number{font-size:13px;color:#8eabc6;min-width:22px;pointer-events:none}
+ #sheet #list49 aside{display:block;position:static;padding:0;margin:0}
+ #sheet #list49 aside h3:not(:first-child){margin-top:24px}
+ #sheet #list49 aside button{color:#aee0dc}
+ @media(max-width:789px) and (orientation:portrait){
+ #deck nav{grid-template-columns:1fr 28px 60px 28px 1fr;padding:4px 6px 5px;gap:0;height:50px}
+ #deck nav #page{font-size:12px} #deck nav #menu:before{display:none}
+ #deck nav button:not(#meter button){font-size:12px;white-space:nowrap;padding:8px 5px}
+ #sheet #list49{display:flex;flex-direction:column;gap:24px}#sheet #list49>*{width:100%}
+ #sheet #list49 button{font-size:15px}#stage .cue{gap:8px}
+ #deck #stage{padding-bottom:60px}
+ }
+ `
+ document.head.appendChild(css)
+ const list=Array.from(document.querySelectorAll('#stage>section'))
+ const cover=one('#stage .cue')
+ const start=document.createElement('button'); start.dataset.go='2';start.textContent='Bắt đầu trình bày';start.className='primary'
+ const yagi=document.createElement('button');yagi.id='toStorm49';yagi.dataset.go='5';yagi.textContent='Thủy lực bão Yagi'
+ cover.replaceChildren(start,yagi)
+ list[4].querySelector('h2').textContent='Bão Yagi 2024 và thủy lực hai cửa cảng'
+ get('workspace').textContent='Digital Twin'
+ const showKeys=[[],[],['[data-open=world]'],['[data-twin=whole]','[data-open=local]'],['[data-twin=yagi]','[data-action=plot]'],['[data-app=all]'],['[data-twin=ride]','[data-open=delay]'],['[data-open=cases]','[data-stage=anchor]'],['[data-twin=walk]'],['[data-twin=raftQL]'],['[data-open=tests]'],['[data-rows]'],['[data-open=outputs]']]
+ const secondary=list.map((s,i)=>{
+  if(i===0)return []
+  const buttons=[...s.querySelectorAll('button[data-twin],button[data-large],button[data-app],button[data-open],button[data-go],button[data-save],button[data-expand],button[data-seek],button[data-stage],button[data-action]')]
+  const more=buttons.filter(b=>!showKeys[i].some(k=>b.matches(k)))
+  more.forEach(b=>b.classList.add('more49'));return more
+ })
+ const titles=['Trang đầu','Tình hình tại Vân Đồn','Kinh nghiệm quốc tế','Mục tiêu nghiên cứu','Thủy lực bão Yagi','Điều phối 1.348 tàu','Theo tàu T0631 về Ao Tiên','Bố trí khu neo','Đổi đường khi ngập','Đón người từ bè','So sánh hai ca trực','Số hóa 14 nhóm dữ liệu','Thử nghiệm và chuyển giao']
+ const current=()=>list.findIndex(q=>q.classList.contains('active'))
+ const progress=()=>nav.style.setProperty('--progress',((current()+1)*100/13)+'%')
+ new MutationObserver(progress).observe(get('page'),{subtree:true,characterData:true,childList:true});progress()
+ function openMenu(){
+   const i=current()
+   modal('Mục lục','<div id="list49"><div id="pages49"></div><aside id="tools49"></aside></div>')
+   const left=get('pages49'),side=get('tools49')
+   function head(s){const h=document.createElement('h3');h.textContent=s;side.appendChild(h)}
+   function item(parent,s,fn){const b=document.createElement('button');b.type='button';b.textContent=s;b.onclick=e=>{e.stopPropagation();get('sheet').close();fn()};parent.appendChild(b);return b}
+   titles.forEach((s,j)=>{const b=item(left,s,()=>show(j+1));const n=document.createElement('span');n.className='number';n.textContent=String(j+1).padStart(2,'0');b.prepend(n);if(i===j)b.setAttribute('aria-current','true')})
+   if(secondary[i]?.length){head('Xem thêm ở trang này');secondary[i].forEach(q=>item(side,q.textContent,()=>q.click()))}
+   head('Tài liệu và công cụ')
+   for(const [el,name]of [[nav.querySelector('[data-open=bm]'),'Đề xuất BM-01'],[get('matrix'),'Ma trận số hóa'],[get('library'),'Thư viện tàu 3D'],[get('notes'),'Lời dẫn và nguồn'],[get('help'),'Trợ giúp và phương pháp'],[get('full'),'Toàn màn hình'],[get('exitLogin'),'Đăng xuất']]){
+    if(el&&!el.hidden)item(side,name,()=>el.click())
+   }
+ }
+ get('menu').onclick=openMenu
+ document.addEventListener('keydown',e=>{
+   if(e.key.toLowerCase()==='m'&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&!get('sheet').open&&!get('deck').inert){e.stopImmediatePropagation();e.preventDefault();openMenu()}
+ },true)
 }
