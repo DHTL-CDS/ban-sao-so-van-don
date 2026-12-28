@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id),form=document.querySelector('form'),go=$
 $('reveal').onclick=()=>{const k=$('key');k.type=k.type==='password'?'text':'password';$('reveal').textContent=k.type==='password'?'Hiện':'Ẩn'}
 let saved
 async function fetchBytes48(name,notify){
- const response=await fetch('./'+name+'?v=2f8ed204d2f9',{cache:'no-cache'})
+ const response=await fetch('./'+name+'?v=yagi49',{cache:'no-cache'})
  if(!response.ok)throw Error('load')
  const total=Number(response.headers.get('content-length')),reader=response.body.getReader(),chunks=[]
  let len=0
@@ -32,7 +32,26 @@ form.onsubmit=async e=>{
   const content=await unpack48(key,saved);stage=2;form.reset();saved=null
   window.chunk48=async()=>{const payload=await fetchBytes48('twin.bin',false);return (await unpack48(key,payload)).arrayBuffer()}
   const frame=document.createElement('iframe');frame.title='Bản sao số Vân Đồn';frame.allow='fullscreen'
-  const page=URL.createObjectURL(new Blob([await content.blob()],{type:'text/html;charset=UTF-8'}));frame.src=page;frame.addEventListener('load',()=>URL.revokeObjectURL(page),{once:true});document.body.replaceChildren(frame);frame.focus()
+  const page=URL.createObjectURL(new Blob([await content.blob()],{type:'text/html;charset=UTF-8'}));const wanted=location.hash.toLowerCase()
+  frame.src=page+(['#yagi','#5'].includes(wanted)?'#5':'')
+  frame.addEventListener('load',()=>installYagi(frame),{once:true});frame.addEventListener('load',()=>URL.revokeObjectURL(page),{once:true});document.body.replaceChildren(frame);frame.focus()
  }catch(err){msg.textContent=stage===1?'Tài khoản hoặc mật khẩu chưa đúng.':err.message==='browser'?'Cần mở trang HTTPS trong trình duyệt mới.':'Chưa tải được dữ liệu. Kiểm tra mạng và tải lại trang.';go.disabled=false}
 }
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
+
+function installYagi(frame) {
+ const doc=frame.contentDocument
+ if(!doc || !doc.querySelector('#workspace') || doc.querySelector('#hydro49')) return
+ const style=doc.createElement('style')
+ style.textContent='#deck nav #hydro49{color:#80ece4!important;border-color:#39889d!important} #stage .cue{flex-wrap:wrap} @media(max-width:789px) and (orientation:portrait){#deck nav #hydro49{order:-1} #stage .cue button{font-size:14px}}'
+ doc.head.appendChild(style)
+ const button=doc.createElement('button')
+ button.textContent='Bão Yagi';button.id='hydro49';button.title='Mô phỏng thủy lực • Dòng chảy 3D và nước dâng ở hai cảng';button.dataset.go='5'
+ doc.querySelector('#menu').after(button)
+ const direct=button.cloneNode(true)
+ direct.removeAttribute('id');direct.textContent='Thủy lực bão Yagi'
+ doc.querySelector('.cover .cue button').after(direct)
+ doc.querySelector('video[data-file="yagi"]').closest('section').querySelector('h2').textContent='Bão Yagi 2024 và thủy lực hai cửa cảng'
+ const t=doc.querySelector('[data-twin="yagi"]')
+ if(t)t.title='Mở dòng chảy tại Cái Rồng lúc 12 giờ ngày 07/09/2024'
+}
