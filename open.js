@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id),form=document.querySelector('form'),go=$
 $('reveal').onclick=()=>{const k=$('key');k.type=k.type==='password'?'text':'password';$('reveal').textContent=k.type==='password'?'Hiện':'Ẩn'}
 let saved
 async function fetchBytes48(name,notify){
- const response=await fetch('./'+name+'?v='+(name.startsWith('assets50/')&&name!=='assets50/people.bin'?'251ec34fa18442':'bf23c5f692a1ca'),{cache:'force-cache',signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(75000):undefined})
+ const response=await fetch('./'+name+'?v='+(name.startsWith('assets50/')&&!['assets50/people.bin','assets50/scene.bin','assets50/vision.bin'].includes(name)?'251ec34fa18442':'e93e3f8ea80e8e'),{cache:'force-cache',signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(75000):undefined})
  if(!response.ok)throw Error('load')
  const total=Number(response.headers.get('content-length')),reader=response.body.getReader(),chunks=[]
  let len=0
@@ -30,7 +30,7 @@ form.onsubmit=async e=>{
   const secret=await crypto.subtle.importKey('raw',raw,'PBKDF2',false,['deriveKey']);raw.fill(0)
   const key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:saved.slice(0,16),iterations:650000},secret,{name:'AES-GCM',length:256},false,['decrypt'])
   const content=await unpack48(key,saved);stage=2;form.reset();saved=null
-  const requests=new Map(),names=new Set(["arrive","base","csv0","csv1","data","event","f0","f102","f108","f114","f12","f120","f126","f132","f138","f18","f24","f30","f36","f42","f48","f54","f6","f60","f66","f72","f78","f84","f90","f96","fleet","grid","isle","mask","materials","people","track","viewer","yagi"])
+  const requests=new Map(),names=new Set(["scene","vision","arrive","base","csv0","csv1","data","event","f0","f102","f108","f114","f12","f120","f126","f132","f138","f18","f24","f30","f36","f42","f48","f54","f6","f60","f66","f72","f78","f84","f90","f96","fleet","grid","isle","mask","materials","people","track","viewer","yagi"])
   function load(name){
    if(!requests.has(name)){
     const task=async()=>{const bytes=await fetchBytes48(name,false);return (await unpack48(key,bytes)).arrayBuffer()}
