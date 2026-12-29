@@ -3,14 +3,14 @@ const $=id=>document.getElementById(id),form=document.querySelector('form'),go=$
 $('reveal').onclick=()=>{const k=$('key');k.type=k.type==='password'?'text':'password';$('reveal').textContent=k.type==='password'?'Hiện':'Ẩn'}
 let saved
 async function fetchBytes48(name,notify){
- const response=await fetch('./'+name+'?v='+(name.startsWith('assets50/')&&!['assets50/people.bin','assets50/scene.bin','assets50/vision.bin'].includes(name)?'251ec34fa18442':'e93e3f8ea80e8e'),{cache:'force-cache',signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(75000):undefined})
+ const response=await fetch('./'+name+'?v='+(name.startsWith('assets50/')&&!['assets50/people.bin','assets50/scene.bin','assets50/vision.bin'].includes(name)?'251ec34fa18442':'c6861942073faf'),{cache:'force-cache',signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(75000):undefined})
  if(!response.ok)throw Error('load')
  const total=Number(response.headers.get('content-length')),reader=response.body.getReader(),chunks=[]
  let len=0
  for(;;){
   const {done,value}=await reader.read()
   if(done)break
-  chunks.push(value);len+=value.length;if(notify&&total)msg.textContent='Đang tải báo cáo · '+Math.round(100*len/total)+'%'
+  chunks.push(value);len+=value.length;if(notify&&total)msg.textContent='Đang tải Vân Đồn · '+Math.round(100*len/total)+'%'
  }
  const arr=new Uint8Array(len);let at=0;for(const part of chunks){arr.set(part,at);at+=part.length}return arr
 }
@@ -20,12 +20,12 @@ async function unpack48(key,arr){
 }
 form.onsubmit=async e=>{
  e.preventDefault();if(go.disabled)return
- go.disabled=true;msg.textContent='Đang tải bản trình chiếu…'
+ go.disabled=true;msg.textContent='Đang tải bản đồ…'
  let stage=0
  try{
   if(!crypto.subtle||!window.DecompressionStream)throw Error('browser')
   saved??=await fetchBytes48('report.bin',true)
-  stage=1;msg.textContent='Đang mở báo cáo…'
+  stage=1;msg.textContent='Đang mở bản đồ…'
   const raw=new TextEncoder().encode($('uid').value.trim()+'\0'+$('key').value)
   const secret=await crypto.subtle.importKey('raw',raw,'PBKDF2',false,['deriveKey']);raw.fill(0)
   const key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:saved.slice(0,16),iterations:650000},secret,{name:'AES-GCM',length:256},false,['decrypt'])
@@ -41,7 +41,7 @@ form.onsubmit=async e=>{
   window.chunk48=()=>load('twin.bin')
   window.part50=k=>names.has(k)?load('assets50/'+k+'.bin'):Promise.reject(Error('asset'))
   const frame=document.createElement('iframe');frame.title='Bản sao số Vân Đồn';frame.allow='fullscreen'
-  const page=URL.createObjectURL(new Blob([await content.blob(),'<script>'+simple49.toString()+';simple49()</script>'],{type:'text/html;charset=UTF-8'}));frame.src=page+(['#yagi','#5'].includes(location.hash.toLowerCase())?'#5':'');frame.addEventListener('load',()=>URL.revokeObjectURL(page),{once:true});document.body.replaceChildren(frame);frame.focus()
+  const page=URL.createObjectURL(new Blob([await content.blob(),'<script>'+simple49.toString()+';simple49()</script>'],{type:'text/html;charset=UTF-8'}));frame.src=page+(['#yagi','#5'].includes(location.hash.toLowerCase())?'#5':location.hash==='#report'?'#1':'');frame.addEventListener('load',()=>URL.revokeObjectURL(page),{once:true});document.body.replaceChildren(frame);frame.focus()
  }catch(err){msg.textContent=stage===1?'Tài khoản hoặc mật khẩu chưa đúng.':err.message==='browser'?'Cần mở trang HTTPS trong trình duyệt mới.':'Chưa tải được dữ liệu. Kiểm tra mạng và tải lại trang.';go.disabled=false}
 }
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
