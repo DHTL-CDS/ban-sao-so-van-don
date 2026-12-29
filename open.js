@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id),form=document.querySelector('form'),go=$
 $('reveal').onclick=()=>{const k=$('key');k.type=k.type==='password'?'text':'password';$('reveal').textContent=k.type==='password'?'Hiện':'Ẩn'}
 let saved
 async function fetchBytes48(name,notify){
- const response=await fetch('./'+name+'?v='+(name.startsWith('assets50/')&&!['assets50/people.bin','assets50/scene.bin','assets50/vision.bin'].includes(name)?'251ec34fa18442':'8477ae2b0aa9b8'),{cache:'force-cache',signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(75000):undefined})
+ const response=await fetch('./'+name+'?v='+(name.startsWith('assets50/')&&!['assets50/people.bin','assets50/scene.bin','assets50/vision.bin'].includes(name)?'251ec34fa18442':'cbd2a3398b388c'),{cache:'force-cache',signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(75000):undefined})
  if(!response.ok)throw Error('load')
  const total=Number(response.headers.get('content-length')),reader=response.body.getReader(),chunks=[]
  let len=0
