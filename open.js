@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id),form=document.querySelector('form'),go=$
 $('reveal').onclick=()=>{const k=$('key');k.type=k.type==='password'?'text':'password';$('reveal').textContent=k.type==='password'?'Hiện':'Ẩn'}
 let saved
 async function fetchBytes48(name,notify){
- const response=await fetch('./'+name+'?v='+(name.startsWith('assets50/')&&!['assets50/people.bin','assets50/scene.bin','assets50/vision.bin'].includes(name)?'251ec34fa18442':'b272df52dc680a'),{cache:'force-cache',signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(75000):undefined})
+ const response=await fetch('./'+name+'?v='+(name==='assets50/vd78.bin'?'2ec4702a1fba67':name.startsWith('assets50/')&&!['assets50/people.bin','assets50/scene.bin','assets50/vision.bin'].includes(name)?'251ec34fa18442':'b272df52dc680a'),{cache:'force-cache',signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(75000):undefined})
  if(!response.ok)throw Error('load')
  const total=Number(response.headers.get('content-length')),reader=response.body.getReader(),chunks=[]
  let len=0
@@ -41,7 +41,7 @@ form.onsubmit=async e=>{
   window.chunk48=()=>load('twin.bin')
   window.part50=k=>names.has(k)?load('assets50/'+k+'.bin'):Promise.reject(Error('asset'))
   const frame=document.createElement('iframe');frame.title='Bản sao số Vân Đồn';frame.allow='fullscreen'
-  const page=URL.createObjectURL(new Blob([await content.blob(),'<script>'+simple49.toString()+';simple49()</script>'],{type:'text/html;charset=UTF-8'}));frame.src=page+(['#yagi','#5'].includes(location.hash.toLowerCase())?'#5':location.hash==='#report'?'#1':'');frame.addEventListener('load',()=>URL.revokeObjectURL(page),{once:true});document.body.replaceChildren(frame);frame.focus()
+  const page=URL.createObjectURL(new Blob([await content.blob(),'<script>'+simple49.toString()+';simple49()</script>'],{type:'text/html;charset=UTF-8'}));frame.src=page+(['#yagi','#5'].includes(location.hash.toLowerCase())?'#5':location.hash==='#report'?'#1':'');frame.addEventListener('load',()=>URL.revokeObjectURL(page),{once:true});document.body.replaceChildren(frame);frame.focus();attach78(frame,load)
  }catch(err){msg.textContent=stage===1?'Tài khoản hoặc mật khẩu chưa đúng.':err.message==='browser'?'Cần mở trang HTTPS trong trình duyệt mới.':'Chưa tải được dữ liệu. Kiểm tra mạng và tải lại trang.';go.disabled=false}
 }
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
@@ -85,7 +85,8 @@ function simple49(){
  const cover=one('#stage .cue')
  const start=document.createElement('button'); start.dataset.go='2';start.textContent='Bắt đầu trình bày';start.className='primary'
  const yagi=document.createElement('button');yagi.id='toStorm49';yagi.dataset.go='5';yagi.textContent='Thủy lực bão Yagi'
- cover.replaceChildren(start,yagi)
+ const vd=document.createElement('button');vd.id='yagi78';vd.textContent='VD78 · Từ biển lên bờ';vd.onclick=()=>parent.open78();cover.replaceChildren(start,yagi,vd)
+ cover.style.flexWrap='wrap'
  list[4].querySelector('h2').textContent='Bão Yagi 2024 và thủy lực hai cửa cảng'
  get('workspace').textContent='Digital Twin'
  const showKeys=[[],[],['[data-open=world]'],['[data-twin=whole]','[data-open=local]'],['[data-twin=yagi]','[data-action=plot]'],['[data-app=all]'],['[data-twin=ride]','[data-open=delay]'],['[data-open=cases]','[data-stage=anchor]'],['[data-twin=walk]'],['[data-twin=raftQL]'],['[data-open=tests]'],['[data-rows]'],['[data-open=outputs]']]
@@ -107,7 +108,7 @@ function simple49(){
    function item(parent,s,fn){const b=document.createElement('button');b.type='button';b.textContent=s;b.onclick=e=>{e.stopPropagation();get('sheet').close();fn()};parent.appendChild(b);return b}
    titles.forEach((s,j)=>{const b=item(left,s,()=>show(j+1));const n=document.createElement('span');n.className='number';n.textContent=String(j+1).padStart(2,'0');b.prepend(n);if(i===j)b.setAttribute('aria-current','true')})
    if(secondary[i]?.length){head('Xem thêm ở trang này');secondary[i].forEach(q=>item(side,q.textContent,()=>q.click()))}
-   head('Tài liệu và công cụ')
+   head('Tài liệu và công cụ');item(side,'VD78 · Từ biển lên bờ',()=>parent.open78())
    for(const [el,name]of [[nav.querySelector('[data-open=bm]'),'Đề xuất BM-01'],[get('matrix'),'Ma trận số hóa'],[get('library'),'Thư viện tàu 3D'],[get('notes'),'Lời dẫn và nguồn'],[get('help'),'Trợ giúp và phương pháp'],[get('full'),'Toàn màn hình'],[get('exitLogin'),'Đăng xuất']]){
     if(el&&!el.hidden)item(side,name,()=>el.click())
    }
@@ -116,4 +117,48 @@ function simple49(){
  document.addEventListener('keydown',e=>{
    if(e.key.toLowerCase()==='m'&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&!get('sheet').open&&!get('deck').inert){e.stopImmediatePropagation();e.preventDefault();openMenu()}
  },true)
+}
+
+function attach78(frame,load){
+ let panel
+ window.open78=async function(){
+  if(panel)return
+  const d=panel=document.createElement('dialog'),f=document.createElement('iframe')
+  d.id='desk78';d.style.cssText='color:white;border:0;padding:0;margin:0;max-width:none;max-height:none;width:100vw;height:100dvh;background:#0c273b'
+  f.title='VD78 · Từ biển lên bờ';f.style.cssText='width:100%;height:100%;border:none;display:block'
+  let url
+  function close(e){if(e.source===f.contentWindow&&e.data?.kind==='close77')d.close()}
+  d.onclose=()=>{if(url)URL.revokeObjectURL(url);removeEventListener('message',close);panel=null;d.remove();frame.focus()}
+  addEventListener('message',close);document.body.append(d)
+  d.innerHTML='<p style="padding:28px">Đang mở VD78… <button>Trở về</button></p>';d.querySelector('button').onclick=()=>d.close();d.showModal()
+  try{const bytes=await load('assets50/vd78.bin');if(!d.open)return;url=URL.createObjectURL(new Blob([bytes],{type:'text/html;charset=UTF-8'}));f.src=url;d.replaceChildren(f);f.focus()}
+  catch{if(d.open)d.querySelector('p').firstChild.textContent='Chưa tải được VD78. Kiểm tra kết nối và mở lại. '}
+ }
+ function linkTwin(){
+  const root=frame.contentDocument
+  if(!root)return
+  const inspect=()=>{
+   const inner=root.querySelector('#view48 iframe')
+   if(!inner)return
+   function hook(){
+    const doc=inner.contentDocument
+    if(!doc||doc.__vd78)return
+    doc.__vd78=true
+    const add=()=>{
+     const report=doc.querySelector('[data-d57="report"]')
+     if(!report||doc.getElementById('direct78'))return
+     const b=doc.createElement('button')
+     b.id='direct78';b.type='button';b.title='Bão Yagi · Từ biển đến điểm nhận';b.textContent='VD78'
+     b.style.cssText='flex-shrink:0;white-space:nowrap;color:#9bf8df;background:#153f47;padding:5px 8px;border:1px solid #4f938c;border-radius:7px;font-weight:600'
+     b.onclick=e=>{e.stopPropagation();window.open78()};report.before(b)
+    }
+    new MutationObserver(add).observe(doc,{subtree:true,childList:true});add()
+   }
+   if(!inner.__vd78){inner.__vd78=true;inner.addEventListener('load',hook)}
+   hook()
+  }
+  new MutationObserver(inspect).observe(root,{subtree:true,childList:true});inspect()
+ }
+ frame.addEventListener('load',linkTwin);linkTwin()
+ if(location.hash.toLowerCase()==='#vd78')window.open78()
 }
