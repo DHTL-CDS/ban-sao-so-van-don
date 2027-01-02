@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id),form=document.querySelector('form'),go=$
 $('reveal').onclick=()=>{const k=$('key');k.type=k.type==='password'?'text':'password';$('reveal').textContent=k.type==='password'?'Hiện':'Ẩn'}
 let saved
 async function fetchBytes48(name,notify){
- const response=await fetch('./'+name+'?v='+(name==='assets50/vd78.bin'?'2ec4702a1fba67':name.startsWith('assets50/')&&!['assets50/people.bin','assets50/scene.bin','assets50/vision.bin'].includes(name)?'251ec34fa18442':'b272df52dc680a'),{cache:'force-cache',signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(75000):undefined})
+ const response=await fetch('./'+name+'?v='+(name.endsWith('79.bin')?'fb7e4c18f3444f':name==='assets50/vd78.bin'?'2ec4702a1fba67':name.startsWith('assets50/')&&!['assets50/people.bin','assets50/scene.bin','assets50/vision.bin'].includes(name)?'251ec34fa18442':'b272df52dc680a'),{cache:'force-cache',signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(75000):undefined})
  if(!response.ok)throw Error('load')
  const total=Number(response.headers.get('content-length')),reader=response.body.getReader(),chunks=[]
  let len=0
@@ -85,7 +85,7 @@ function simple49(){
  const cover=one('#stage .cue')
  const start=document.createElement('button'); start.dataset.go='2';start.textContent='Bắt đầu trình bày';start.className='primary'
  const yagi=document.createElement('button');yagi.id='toStorm49';yagi.dataset.go='5';yagi.textContent='Thủy lực bão Yagi'
- const vd=document.createElement('button');vd.id='yagi78';vd.textContent='VD78 · Từ biển lên bờ';vd.onclick=()=>parent.open78();cover.replaceChildren(start,yagi,vd)
+ const vd=document.createElement('button');vd.id='yagi78';vd.textContent='VD79 · Thuyết minh';vd.onclick=()=>parent.openDocs79();cover.replaceChildren(start,yagi,vd)
  cover.style.flexWrap='wrap'
  list[4].querySelector('h2').textContent='Bão Yagi 2024 và thủy lực hai cửa cảng'
  get('workspace').textContent='Digital Twin'
@@ -108,7 +108,7 @@ function simple49(){
    function item(parent,s,fn){const b=document.createElement('button');b.type='button';b.textContent=s;b.onclick=e=>{e.stopPropagation();get('sheet').close();fn()};parent.appendChild(b);return b}
    titles.forEach((s,j)=>{const b=item(left,s,()=>show(j+1));const n=document.createElement('span');n.className='number';n.textContent=String(j+1).padStart(2,'0');b.prepend(n);if(i===j)b.setAttribute('aria-current','true')})
    if(secondary[i]?.length){head('Xem thêm ở trang này');secondary[i].forEach(q=>item(side,q.textContent,()=>q.click()))}
-   head('Tài liệu và công cụ');item(side,'VD78 · Từ biển lên bờ',()=>parent.open78())
+   head('Tài liệu và công cụ');item(side,'VD79 · Thuyết minh',()=>parent.openDocs79());item(side,'VD78 · Từ biển lên bờ',()=>parent.open78())
    for(const [el,name]of [[nav.querySelector('[data-open=bm]'),'Đề xuất BM-01'],[get('matrix'),'Ma trận số hóa'],[get('library'),'Thư viện tàu 3D'],[get('notes'),'Lời dẫn và nguồn'],[get('help'),'Trợ giúp và phương pháp'],[get('full'),'Toàn màn hình'],[get('exitLogin'),'Đăng xuất']]){
     if(el&&!el.hidden)item(side,name,()=>el.click())
    }
@@ -134,6 +134,37 @@ function attach78(frame,load){
   try{const bytes=await load('assets50/vd78.bin');if(!d.open)return;url=URL.createObjectURL(new Blob([bytes],{type:'text/html;charset=UTF-8'}));f.src=url;d.replaceChildren(f);f.focus()}
   catch{if(d.open)d.querySelector('p').firstChild.textContent='Chưa tải được VD78. Kiểm tra kết nối và mở lại. '}
  }
+ let report79
+ const fetch79=()=>report79??=load('assets50/ops79.bin').then(buf=>JSON.parse(new TextDecoder().decode(buf))).catch(e=>{report79=null;throw e})
+ window.openDocs79=async()=>{
+  if(document.getElementById('docsWeb79'))return
+  const d=document.createElement('dialog'),f=document.createElement('iframe')
+  d.id='docsWeb79';d.style.cssText='border:0;padding:0;margin:0;max-width:none;max-height:none;width:100vw;height:100dvh;background:#edf3f6'
+  f.title='VD79 · Thuyết minh';f.style.cssText='width:100%;height:100%;border:none;display:block'
+  function close(e){if(e.source===f.contentWindow&&e.data?.kind==='close79')d.close()}
+  d.onclose=()=>{removeEventListener('message',close);d.remove();frame.focus()}
+  addEventListener('message',close);document.body.append(d)
+  d.innerHTML='<p style="padding:22px">Đang mở thuyết minh… <button>Trở về</button></p>';d.querySelector('button').onclick=()=>d.close();d.showModal()
+  try{const o=await fetch79();if(!d.open)return;f.srcdoc=o.docs;d.replaceChildren(f);f.focus()}
+  catch{if(d.open)d.querySelector('p').firstChild.textContent='Không tải được thuyết minh. Kiểm tra kết nối và mở lại. '}
+ }
+ function init79(inner,doc,b){
+  const w=inner.contentWindow
+  w.loadField79=async()=>new TextDecoder().decode(await load('assets50/vd79.bin'))
+  w.showDocs79=window.openDocs79
+  const retry=doc.createElement('button');retry.textContent='Đang mở VD79…';b.after(retry)
+  const run=async()=>{
+   try{
+    const lib=await fetch79();if(!inner.isConnected||!doc.body)return
+    const script=doc.createElement('script');script.textContent=lib.code;doc.body.append(script)
+    if(!w.vd79)throw Error('Scene')
+    retry.remove()
+    if(location.hash.toLowerCase()==='#vd79')w.vd79.open(0)
+   }catch{retry.textContent='Tải lại VD79';retry.onclick=run}
+  }
+  run()
+ }
+
  function linkTwin(){
   const root=frame.contentDocument
   if(!root)return
@@ -150,7 +181,7 @@ function attach78(frame,load){
      const b=doc.createElement('button')
      b.id='direct78';b.type='button';b.title='Bão Yagi · Từ biển đến điểm nhận';b.textContent='VD78'
      b.style.cssText='flex-shrink:0;white-space:nowrap;color:#9bf8df;background:#153f47;padding:5px 8px;border:1px solid #4f938c;border-radius:7px;font-weight:600'
-     b.onclick=e=>{e.stopPropagation();window.open78()};report.before(b)
+     b.onclick=e=>{e.stopPropagation();window.open78()};report.before(b);init79(inner,doc,b)
     }
     new MutationObserver(add).observe(doc,{subtree:true,childList:true});add()
    }
